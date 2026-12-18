@@ -20,19 +20,24 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 14:50 | Mise en place des fonctionnalitee de R3  | ------ | creation de fichier et concepte de focntion | Continue de travailler su R1 |
 | 2026-12-18 15:00 | Test des focntionnalitee et verification | ------ | N1-15  N1-16  N1-17 | Test de sa partie , tout fonctionne , test correcte |
 | 2026-12-18 15:50 | Mise en place des fonction de R4 | ------ | Pas de test | Comme une autre regle |
-| 2026-12-18 16:15 | Test des focntionnalitee de cette regle | ------ | N1-18  N1-19  N1-20 | Test de sa partie , Correcte |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| 2026-12-18 16:10 | Test des focntionnalitee de cette regle | ------ | N1-18  N1-19  N1-20 | Test de sa partie , Correcte |
+| 2026-12-18 16:17 | etude de la demande du niveau 2 | ------ | pas de test| Travail et corrige le suite de sa partie |
+| 2026-12-18 16:30 | Mise en place des formule selon la demande | ------ | Pas de test | Test de les jeux de donnee|
+| 2026-12-18 16:31 | Resolution d un probleme git  | ------ | Test commande dans le terminal | Commence le niveau 2 |
+| 2026-12-18 16:15 | test de nouveau focntionnaliter  | ------ | Test du jeu de donnee | Finissions de sa part |
+
 
 
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+- Propriete de class php
+- Utilisation de datasql
+- Comprehesion de certaine concepte demander par le sujet 
+- Creation de fonctionnaliter demander , comme avoir une resultat correcte 
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+- Conflit entre les branches sur git (creation de branche lorsqu on travaille a plusieur)
+- Gestion des branches et mise en place de depot git 
+- Comprehesion de certaine commande de base de git et des fonctionnalite de phpligth

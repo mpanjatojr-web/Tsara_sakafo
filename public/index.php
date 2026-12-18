@@ -3,8 +3,9 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
-
+use App\Disponibilite;
 use App\Database;
+use APP\Tarification;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -21,6 +22,17 @@ Flight::route('GET /', function () {
         'dateJour' => '2026-03-02',
     ]);
 });
+
+$stmtMenu = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+$stmtMenu->execute([':code' => $saisie['menu']]);
+$prixUnitaire = (int) $stmtMenu->fetchColumn();
+
+$debut = DateTimeImmutable::createFromFormat('!Y-m-d', $saisie['date_debut']);
+$fin = DateTimeImmutable::createFromFormat('!Y-m-d', $saisie['date_fin']);
+$jours = (int) $debut->diff($fin)->format('%a') + 1;
+$ecart = Disponibilite::ecartJours($dateJour, $saisie['date_debut']);
+
+$montant = Tarification::calculerMontant($couverts, $jours, $prixUnitaire, $ecart);
 
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();

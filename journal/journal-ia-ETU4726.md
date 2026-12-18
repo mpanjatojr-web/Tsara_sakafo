@@ -15,9 +15,14 @@ Une ligne par demande.
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | Geminie | Creation de fonction qui m aide a gerer le delai | Il donne les fonctions , puis je le modifie a ma facon si pour que moi puisse le comprendre avec les memes resultats  | Verifier le code injecter n a pas tout detruit , comparaison avec de le jeu de donnee si les reponses sont correte  |   |
 | 2 | 2026-12-18 | Geminie | Demande d expication  sur les codes des focntions| Explication des  codes proposer  | Tets des donnees dans le jeu de test  |   |
+| 3 | 2026-12-18 | Geminie | Comment creer des branches | liste de commande donner par L  | Tets des commandes sur le terminal |   |
+| 4 | 2026-12-18 | Geminie | Pourquoi le push des ficher ne marche pas | Explication et a donner des commandes a tester  | Tets des commandes sur le terminal |   |
+| 4 | 2026-12-18 | Geminie | Creation d une fonction suivant mais instruction| Fonction complet  | Pas de test |   |
+| 5 | 2026-12-18 | Geminie | liasions avec index.php | Une bloc de code   | test de resultat si c est correcet avec comparaion du jeu de donnee |   |
 
 
 ## Bilan personnel
 
 - Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu :
+Certaine commande qu il donne n a presque aucun effet et c est a nous de le regler mauellement
 - Une partie de mon code que je sais expliquer sans l'aide de l'IA :
