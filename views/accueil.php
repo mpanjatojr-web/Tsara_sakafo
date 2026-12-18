@@ -66,6 +66,7 @@ $dateJour = $dateJour ?? '2026-03-02';
                         <?= $e($menu['libelle']) ?> (<?= $ariary($menu['prix']) ?>)
                     </option>
                 <?php endforeach; ?>
+                <option value="poulet">menu poulet</option>
             </select>
         </label>
         <label>Couverts par jour
