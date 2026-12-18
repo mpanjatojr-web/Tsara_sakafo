@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 |18 Déc 2026 |vérifier si le champ nom est vide |application des regles 1 |1 |C'est assez comprehensibles |
-| | | | | |
+|18 Déc 2026 |vérifier si le nom est seulement fait d'espace |applocation de la règle 2 |2 |C'est assez comprehensibles |
 | | | | | |
 
 ## Difficultés rencontrées
