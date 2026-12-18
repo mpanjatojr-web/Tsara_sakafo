@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 |18 Déc 2026 |vérifier si le champ nom est vide |7d5b701 |1 |C'est assez comprehensibles |
 |18 Déc 2026 |vérifier si le nom est seulement fait d'espace |dfefd3b |2 |C'est assez comprehensibles |
-|18 Déc 2026 |Verifier si le nom dépasse 40 lettres | |3 |C'est claire |
+|18 Déc 2026 |Verifier si le nom dépasse 40 lettres |4bacfcb |3 |C'est claire |
 || | | | |
 | | | | | |
 | | | | | |
