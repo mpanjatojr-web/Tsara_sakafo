@@ -169,6 +169,77 @@ Flight::route('POST /reserver', function () {
     $afficherAccueil('Réservation enregistrée (montant : 0 Ar).', 'succes');
 });
 
-// Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+
+use App\Disponibilite;
+
+
+$afficherAccueil = static function (
+    PDO $pdo,
+    ?string $message,
+    string $type,
+    array $saisie,
+    string $dateJour
+): void {
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => $saisie,
+        'dateJour' => $dateJour,
+    ]);
+};
+
+Flight::route('POST /reserver', function () use ($afficherAccueil): void {
+    $pdo = Database::connexion();
+
+    $saisie = [
+        'client' => (string) (Flight::request()->data->client ?? ''),
+        'menu' => (string) (Flight::request()->data->menu ?? ''),
+        'couverts' => (string) (Flight::request()->data->couverts ?? ''),
+        'date_debut' => (string) (Flight::request()->data->date_debut ?? ''),
+        'date_fin' => (string) (Flight::request()->data->date_fin ?? ''),
+    ];
+    $dateJour = trim((string) (Flight::request()->data->date_jour ?? '2026-03-02'));
+
+
+
+    // 2. R3 : délai de préparation
+    $erreurR3 = Disponibilite::verifierDelaiR3($dateJour, $saisie['date_debut']);
+    if ($erreurR3 !== null) {
+        $afficherAccueil($pdo, $erreurR3, 'erreur', $saisie, $dateJour);
+        return;
+    }
+
+    // 3. R4 : disponibilité (en supposant $couverts entier validé par R1)
+    $couverts = (int) $saisie['couverts'];
+    $erreurR4 = Disponibilite::verifierDisponibiliteR4(
+        $pdo,
+        $saisie['date_debut'],
+        $saisie['date_fin'],
+        $couverts
+    );
+    if ($erreurR4 !== null) {
+        $afficherAccueil($pdo, $erreurR4, 'erreur', $saisie, $dateJour);
+        return;
+    }
+
+    // 4. Enregistrement (niveau 1 : montant = 0, statut = 'confirmee')
+    $stmt = $pdo->prepare(
+        'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+         VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+    );
+    $stmt->execute([
+        ':client' => trim($saisie['client']),
+        ':menu' => $saisie['menu'],
+        ':couverts' => $couverts,
+        ':date_debut' => $saisie['date_debut'],
+        ':date_fin' => $saisie['date_fin'],
+        ':statut' => 'confirmee',
+        ':date_reservation' => $dateJour,
+    ]);
+
+    $afficherAccueil($pdo, 'Réservation enregistrée.', 'succes', [], $dateJour);
+});
 
 Flight::start();
