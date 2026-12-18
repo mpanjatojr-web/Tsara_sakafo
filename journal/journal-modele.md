@@ -14,10 +14,15 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-|18 Déc 2026 |vérifier si le champ nom est vide |application des regles 1 |1 |C'est assez comprehensibles |
-|18 Déc 2026 |vérifier si le nom est seulement fait d'espace |applocation de la règle 2 |2 |C'est assez comprehensibles |
+|18 Déc 2026 |vérifier si le champ nom est vide |7d5b701 |1 |C'est assez comprehensibles |
+|18 Déc 2026 |vérifier si le nom est seulement fait d'espace |dfefd3b |2 |C'est assez comprehensibles |
+|18 Déc 2026 |Verifier si le nom dépasse 40 lettres | |3 |C'est claire |
+|| | | | |
 | | | | | |
-
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
 ## Difficultés rencontrées
 
 (Un problème, la cause trouvée, la solution.)
