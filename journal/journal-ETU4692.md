@@ -25,7 +25,7 @@ Une ligne par tâche (ou par correction importante).
 | | | | | |
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+Conflit au niveau du push et pull
 
 ## Apprentissages
 
