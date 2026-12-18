@@ -182,8 +182,6 @@ Flight::route('POST /reserver', function () {
 });
 
 
-use App\Disponibilite;
-
 
 $afficherAccueil = static function (
     PDO $pdo,
